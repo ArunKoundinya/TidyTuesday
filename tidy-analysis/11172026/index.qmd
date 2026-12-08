@@ -1,0 +1,58 @@
+---
+title: "America's Cholesterol, 1999 to 2018"
+subtitle: "Every cholesterol number moved the healthy way in 20 years, but not for women in midlife."
+date: "2026-12-07"
+description: "Twenty years of NHANES blood tests in R: a gt lab report of how total cholesterol, LDL, HDL and triglycerides changed for US adults, and out of every 100 adults, who still has high cholesterol by age and sex."
+categories: [R, table, dot grid]
+image: partB_out_of_100.png
+tt-week: "2026-11-17"
+dataset: https://github.com/rfordatascience/tidytuesday/blob/main/data/2026/2026-11-17/readme.md
+dataset-name: "TidyTuesday 2026-11-17 readme"
+tools: "R · gt, survey, ggplot2"
+charts: "gt lab report with trend lines, 10 × 10 dot grids"
+fig-dpi: 300
+---
+
+# 0. Introduction
+
+This week's dataset is blood test results of US adults from NHANES, the national health survey, across 10 survey rounds from 1999 to 2018. The question I wanted to answer is how Americans' cholesterol changed in 20 years, and who changed the most.
+
+I made two charts. The first one reads like a lab report for the whole country. The second one counts, out of every 100 adults, how many have high cholesterol, then and now.
+
+# 1. How I Measured It
+
+-   **Survey weights:** NHANES does not sample everyone equally, so every number uses the survey weights to represent all US adults.
+-   **Lab report:** the average for total cholesterol, LDL and HDL, and the median for triglycerides, in each survey round. LDL and triglycerides are measured only for people who fasted, so those two are close estimates.
+-   **Out of every 100:** high cholesterol means total cholesterol of 240 mg/dL or more. I pooled two survey rounds at each end (1999–2002 and 2015–2018) to get steadier numbers. It compares the same age groups, not the same people.
+
+# 2. Plots
+
+## 2.1. America's 20-Year Cholesterol Lab Report
+
+![](partA_lab_report_gt.png){fig-align="center"}
+
+[**Findings**]{.underline}:
+
+-   **Every number moved the healthy way:** the three that should go down went down, and HDL, the one that should go up, went up.
+-   **Triglycerides moved the most:** the median fell from 119 to 90 mg/dL, down 24%.
+-   **LDL, the "bad" cholesterol, fell 11%:** from 125 to 110 mg/dL. It is better, but still above the desirable level of 100.
+-   **Total cholesterol is now under 200:** it fell from 202 to 188 mg/dL.
+-   **HDL, the "good" cholesterol, rose 6%:** from 50 to 54 mg/dL.
+
+## 2.2. Out of Every 100 Adults
+
+![](partB_out_of_100.png){fig-align="center"}
+
+[**Findings**]{.underline}:
+
+-   **Nationally, high cholesterol fell from 17 to 11 in every 100 adults.**
+-   **Older adults improved the most:** women 60+ went from 29 to 16 in 100, and men 60+ from 14 to 6.
+-   **Men in midlife also improved a lot:** men aged 40–59 went from 23 to 14 in 100.
+-   **Women aged 40–59 barely moved:** from 20 to 17 in 100, a change small enough to be chance. These are the years when menopause raises cholesterol. They now have the highest share of any group.
+-   **Young adults started low:** 9 to 5 in 100 for women and 11 to 9 for men aged 18–39.
+
+# 3. References
+
+-   [Cholesterol in US adults dataset](https://github.com/rfordatascience/tidytuesday/blob/main/data/2026/2026-11-17/readme.md), NHANES 1999–2018, curated by Tony Galvan
+-   [NHANES](https://www.cdc.gov/nchs/nhanes/), the US National Health and Nutrition Examination Survey
+-   [gt](https://gt.rstudio.com/) for the lab report, and the [survey](https://cran.r-project.org/package=survey) package for the weighted shares
